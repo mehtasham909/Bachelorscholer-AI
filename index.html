@@ -1,70 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BachelorScholar AI — Find Your Scholarship</title>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bachelor Scholar AI</title>
 <style>
-:root{--navy:#10213b;--blue:#315efb;--mint:#dff8ed;--ink:#17243a;--muted:#64748b;--line:#e6eaf0;--bg:#f6f8fc}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:white;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-weight:850;font-size:20px;color:var(--navy)}.brand span{color:var(--blue)}
-nav{display:flex;gap:20px;color:#526078;font-size:14px}nav a{color:inherit;text-decoration:none}
-.hero{background:linear-gradient(120deg,#10213b,#1e3e78);color:white;padding:58px 5% 66px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#4f78ff22;right:8%;top:-80px}
-.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}.tag{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;padding:7px 12px;border-radius:30px;font-size:12px;letter-spacing:.5px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:18px 0 14px;max-width:700px}.hero p{max-width:620px;color:#d9e4f7;line-height:1.7}
-main{max-width:1100px;margin:-28px auto 60px;padding:0 18px;position:relative;z-index:2}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 32px #13294b08}
-.panel h2{margin:0 0 6px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:650;margin:13px 0 7px}
-input,select{width:100%;padding:12px 13px;border:1px solid #d9e0eb;border-radius:10px;background:#fff;font:inherit;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb15}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{border:0;background:var(--blue);color:white;padding:13px 16px;border-radius:11px;font-weight:750;font-size:14px;cursor:pointer;width:100%;margin-top:18px}
-.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eef2ff;color:#294bd3}
-.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{background:var(--mint);color:#16784c;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800}
-.empty{border:1px dashed #cbd5e1;background:#f9fbff;border-radius:13px;padding:25px;text-align:center;color:var(--muted);line-height:1.65}
-.result{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}.result h3{margin:0 0 7px;font-size:16px}.result p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.5}.result a{display:inline-block;margin-top:9px;color:var(--blue);font-weight:700;font-size:13px;text-decoration:none}
-.note{font-size:11px;color:#7b8799;line-height:1.5;margin-top:15px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.feature b{display:block;margin:8px 0}.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-footer{text-align:center;color:#718096;font-size:12px;padding:24px;border-top:1px solid var(--line);background:white}
-@media(max-width:760px){nav{display:none}.layout{grid-template-columns:1fr}.hero{padding:44px 5% 55px}.features{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.panel{padding:19px}}
-</style>
-</head>
-<body>
-<header><div class="brand">🎓 BachelorScholar <span>AI</span></div><nav><a href="#finder">Scholarship Finder</a><a href="#how">How it works</a><a href="#about">About</a></nav></header>
-<section class="hero"><div class="hero-inner"><span class="tag">BACHELOR-ONLY SCHOLARSHIP DISCOVERY</span><h1>Your next degree.<br>Potentially fully funded.</h1><p>Share your academic profile and preferences to explore Bachelor scholarship opportunities that may fit your eligibility. Always verify requirements on official scholarship websites.</p></div></section>
-<main id="finder"><div class="layout">
-<section class="panel"><h2>Student Profile</h2><p class="sub">Enter your information to get a preliminary scholarship match.</p>
-<form id="profile">
- <label>Citizenship / Country</label><input id="country" value="Pakistan" required>
-<div class="grid2"><div><label>Age</label><input id="age" type="number" min="14" max="70" value="17" required></div><div><label>Last qualification</label><select id="qualification"><option>ICS</option><option>FSc Pre-Medical</option><option>FSc Pre-Engineering</option><option>Intermediate / FA</option><option>A-Level</option><option>Matric</option></select></div></div>
-<div class="grid2"><div><label>Percentage / marks (%)</label><input id="marks" type="number" min="0" max="100" value="65" required></div><div><label>Desired Bachelor degree</label><select id="degree"><option>BS Computer Science</option><option>BS English</option><option>BS Engineering</option><option>BS Business</option><option>Any Bachelor degree</option></select></div></div>
-<label>Funding preference</label><select id="funding"><option>Fully funded (tuition + living support)</option><option>Tuition fee scholarship</option><option>Partial scholarship</option><option>Any scholarship type</option></select>
-<div class="grid2"><div><label>IELTS / English test</label><select id="english"><option>No IELTS</option><option>IELTS available</option><option>Can take a test</option><option>Other English proof</option></select></div><div><label>Passport</label><select id="passport"><option>No passport</option><option>Have passport</option><option>Applying for passport</option></select></div></div>
-<label>Preferred study start</label><select id="start"><option>Next available intake</option><option>2027</option><option>2028</option></select>
-<button class="btn" type="submit">Find My Scholarship Matches →</button>
-</form></section>
-<section class="panel"><div class="result-top"><div><h2>AI Match Results</h2><p class="sub">Possible opportunities based on your profile</p></div><span class="pill">BACHELOR</span></div>
-<div id="results"><div class="empty">🧭<br><b>Your matches will appear here</b><br>Complete the student profile and press “Find My Scholarship Matches”.</div></div>
-<p class="note">Prototype notice: this starter website uses sample opportunity cards and simple profile rules—not live AI or a verified, real-time scholarship database. Deadlines, coverage, age and eligibility must be confirmed on official sources before applying.</p>
-</section></div>
-<section id="how" class="features"><div class="feature">🧑‍🎓<b>Student profile</b><p>Students provide their education, marks, age and preferences.</p></div><div class="feature">🤖<b>Preliminary matching</b><p>The prototype filters sample opportunities by basic profile criteria.</p></div><div class="feature">🔗<b>Official application</b><p>Use official scholarship portals to check final criteria and apply.</p></div></section>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#fff;color:#000}
+header{background:#000;color:#fff;text-align:center;padding:24px 12px}
+main{max-width:720px;margin:auto;padding:14px}
+.card{border:2px solid #000;border-radius:14px;padding:18px;margin:14px 0}
+label{font-weight:bold;display:block;margin:12px 0 5px}
+input,select,button{width:100%;padding:12px;border:2px solid #000;border-radius:10px;font-size:16px;background:#fff}
+button{background:#000;color:#fff;font-weight:bold;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{border:1px solid #000;border-radius:20px;padding:3px 9px;font-size:12px;display:inline-block;margin:2px}
+a{color:#000;font-weight:bold}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+
+<header><h1>🎓 Bachelor Scholar AI</h1><p>Pakistani + International Scholarships</p></header>
+
+<main>
+<form class="card" id="f">
+<div class="grid">
+<div><label>Age</label><input id="age" type="number" min="14" max="70" placeholder="e.g. 17" required></div>
+<div><label>Marks %</label><input id="marks" type="number" min="0" max="100" step="0.1" placeholder="e.g. 65" required></div>
+</div>
+
+<label>Scholarship Type</label>
+<select id="type"><option>All</option><option>Pakistani</option><option>International</option></select>
+
+<label>Funding</label>
+<select id="fund"><option>All</option><option>Fully Funded</option><option>Partially Funded</option><option>Need Based</option></select>
+
+<button>Find Scholarships</button>
+</form>
+<div id="r"></div>
 </main>
-<footer id="about">BachelorScholar AI · Independent scholarship discovery prototype · Verify every scholarship with its official provider.</footer>
+
 <script>
-const form=document.getElementById('profile'),results=document.getElementById('results');
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const country=document.getElementById('country').value.trim(),age=+document.getElementById('age').value,marks=+document.getElementById('marks').value,funding=document.getElementById('funding').value,english=document.getElementById('english').value,passport=document.getElementById('passport').value;
- if(!country||age<14||age>70||marks<0||marks>100){results.innerHTML='<div class="empty">Please check your country, age and marks.</div>';return}
- const cards=[
- {name:'Türkiye Scholarships — Undergraduate',region:'Türkiye',fit:marks>=70&&age<21?'Review potential fit':'Requirements may not fit',detail:'Commonly includes tuition and other support for selected recipients; exact criteria and coverage depend on the call.',url:'https://www.turkiyeburslari.gov.tr/'},
- {name:'Global Korea Scholarship (GKS-U)',region:'South Korea',fit:marks>=80&&age<25?'Review potential fit':'Requirements may not fit',detail:'Undergraduate scholarship program. Check nationality, age, grades, intake and application track in the current official notice.',url:'https://www.studyinkorea.go.kr/'},
- {name:'Chinese Government Scholarship (Bachelor routes)',region:'China',fit:'Check program-specific eligibility',detail:'Funding and availability vary by university, program and application route. Confirm whether undergraduate funding is open for your intake.',url:'https://www.campuschina.org/'}
- ];
- const show=cards.filter(c=>funding.includes('Fully funded')?true:true);
- results.innerHTML='<div class="empty">Preliminary suggestions for '+country+' · '+marks+'% marks · '+document.getElementById('degree').value+'<br>These are leads to investigate, not confirmed eligibility.</div>'+show.map(c=>`<article class="result"><h3>${c.name}</h3><span class="pill">${c.fit}</span><p><b>Country:</b> ${c.region}</p><p>${c.detail}</p><p><b>Your profile:</b> ${age} years · ${english} · ${passport}</p><a href="${c.url}" target="_blank" rel="noopener">Open official website ↗</a></article>`).join('');
-});
-</script>
-</body></html>
+// name, type, country, minMarks, funding, link
+const S=[
+["HEC Need Based Scholarship","Pakistani","Pakistan",50,"Need Based","https://www.hec.gov.pk"],
+["Ehsaas Undergraduate Scholarship","Pakistani","Pakistan",50,"Need Based","https://www.hec.gov.pk"],
+["PEEF Scholarship Punjab","Pakistani","Pakistan",60,"Partially Funded","https://www.peef.org.pk"],
+["Sindh Endowment Fund Scholarship","Pakistani","Pakistan",60,"Need Based","https://sef.org.pk"],
+["KPK Education Foundation Scholarship","Pakistani","Pakistan",60,"Need Based","https://hed.kp.gov.pk"],
+["Balochistan Education Endowment Fund","Pakistani","Pakistan",50,"Need Based","https://beef.org.pk"],
+["ICT Scholarship Islamabad","Pakistani","Pakistan",60,"Need Based","https://www.hec.gov.pk"],
+["LUMS NOP Scholarship","Pakistani","Pakistan",70,"Fully Funded","https://lums.edu.pk"],
+["IBA Karachi Talent Hunt","Pakistani","Pakistan",65,"Fully Funded","https://www.iba.edu.pk"],
+["Habib University Scholarship","Pakistani","Pakistan",65,"Need Based","https://habib.edu.pk"],
+["NUST Need Based Scholarship","Pakistani","Pakistan",60,"Need Based","https://nust.edu.pk"],
+["GIKI Financial Assistance","Pakistani","Pakistan",65,"Need Based","https://giki.edu.pk"],
+["FAST NUCES Scholarship","Pakistani","Pakistan",70,"Partially Funded","https://www.nu.edu.pk"],
+["COMSATS Scholarship","Pakistani","Pakistan",60,"Partially Funded","https://www.comsats.edu.pk"],
+["Fauji Foundation Scholarship","Pakistani","Pakistan",60,"Partially Funded","https://www.fauji.org.pk"],
+["Aga Khan University Scholarship","Pakistani","Pakistan",70,"Need Based","https://www.aku.edu"],
+["Türkiye Burslari","International","Turkey",70,"Fully Funded","https://www.turkiyeburslari.gov.tr"],
+["Stipendium Hungaricum","International","Hungary",60,"Fully Funded","https://stipendiumhungaricum.hu"],
+["MEXT Scholarship","International","Japan",75,"Fully Funded","https://www.mext.go.jp/en"],
+["GKS Scholarship","International","South Korea",80,"Fully Funded","https://www.studyinkorea.go.kr"],
+["CSC Scholarship","International","China",60,"Fully Funded","https://www.campuschina.org"],
+["Taiwan MOE Scholarship","International","Taiwan",65,"Fully Funded","https://www.moe.gov.tw"],
+["Brunei Government Scholarship","International","Brunei",65,"Fully Funded","https://www.mfa.gov.bn"],
+["Qatar University Scholarship","International","Qatar",70,"Fully Funded","https://www.qu.edu.qa"],
+["Saudi Government Scholarship","International","Saudi Arabia",65,"Fully Funded","https://studyinsaudi.moe.gov.sa"],
+["Khalifa University Scholarship","International","UAE",75,"Fully Funded","https://www.ku.ac.ae"],
+["DAAD Scholarship","International","Germany",70,"Fully Funded","https://www.daad.de/en"],
+["Eiffel Excellence Scholarship","International","France",75,"Fully Funded","https://www.campusfrance.org"],
+["Italy DSU Regional Scholarship","International","Italy",60,"Fully Funded","https://www.universitaly.it"],
+["Romania Government Scholarship","International","Romania",60,"Fully Funded","https://scholarships.studyinromania.gov.ro"],
+["Azerbaijan Government Scholarship","International","Azerbaijan",65,"Fully Funded","https://studyinazerbaijan.edu.az"],
+["Kazakhstan Government Scholarship","International","Kazakhstan",60,"Fully Funded","https://studyinkazakhstan.edu.kz"],
+["Russia Government Scholarship","International","Russia",60,"Fully Funded","https://education-in-russia.com"],
+["Australia Awards","International","Australia",65,"Fully Funded","https://www.australiaawards.gov.au"],
+["Fulbright Program","International","USA",75,"Fully Funded","https://foreign.fulbrightonline.org"],
+["Chevening Scholarship","International","UK",70,"Fully Funded","https://www.chevening.org"]
+];
+
+f.onsubmit=e=>{
+e.preventDefault();
+let m=+marks.value,t=type.value,fu=fund.value;
+let x=S.filter(s=>m>=s[3]&&(t=="All"||s[1]==t)&&(fu=="All"||s[4]==fu));
+r.innerHTML="<div class='card'><h2>"+x.length+" Scholarships mili</h2></div>"+
+(x.length?x.map(s=>`<div class="card"><h3>${s[0]}</h3>
+<span class="tag">${s[1]}</span><span class="tag">${s[2]}</span>
+<span class="tag">${s[4]}</span><span class="tag">Min ${s[3]}%</span>
+<p><a target="_blank" href="${s[5]}">Apply / Details</a></p></div>`).join("")
+:"<div class='card'>Koi scholarship nahi mili.</div>");
+};
+</script></body></html>
